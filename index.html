@@ -192,6 +192,43 @@
     color:var(--text);
   }
 
+  /* Certifications */
+  .cert-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .cert{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .cert-name{
+    color:#fff;
+    font-weight:700;
+    font-size:1rem;
+    margin-bottom:4px;
+  }
+  .cert-code{
+    color:var(--accent);
+    font-family:'Consolas','Courier New',monospace;
+    font-size:0.8rem;
+  }
+  .cert-date{
+    color:var(--muted);
+    font-size:0.85rem;
+    white-space:nowrap;
+    border:1px solid var(--border);
+    padding:6px 14px;
+    border-radius:20px;
+  }
+
   footer{
     padding:50px 5% 60px;
     text-align:center;
@@ -225,6 +262,7 @@
     <li><a href="#overview">Overview</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -241,8 +279,8 @@
   <p class="overview" id="overview">
     I develop and deploy production-grade automation systems that eliminate manual admin work across enterprise CRM environments.
     At iBuild Building Solutions, I progressed from ICT Intern to AI Automation Engineer by independently building
-    production-grade cost estimation, lead intelligence, and sales analytics systems — each replacing a slow,
-    manual, error-prone process with something automated, fast, and reliable.
+    production-grade cost estimation, lead intelligence, and sales analytics systems — each replacing a slow, manual,
+    error-prone process with something automated, fast, and reliable.
   </p>
 </header>
 
@@ -382,6 +420,34 @@
     <span>SIEM / Threat Detection</span>
     <span>AWS Cloud Security</span>
     <span>Server &amp; Infrastructure Management</span>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-title">Credentials</div>
+  <div class="section-heading">Certifications</div>
+  <div class="cert-list">
+    <div class="cert">
+      <div>
+        <div class="cert-name">Oracle Cloud Infrastructure 2025 Multicloud Architect Professional</div>
+        <div class="cert-code">1Z0-1151-25</div>
+      </div>
+      <div class="cert-date">21 Jul 2025</div>
+    </div>
+    <div class="cert">
+      <div>
+        <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+        <div class="cert-code">SAA-C03</div>
+      </div>
+      <div class="cert-date">June 2026</div>
+    </div>
+    <div class="cert">
+      <div>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-code">CLF-C02</div>
+      </div>
+      <div class="cert-date">April 2026</div>
+    </div>
   </div>
 </section>
 
