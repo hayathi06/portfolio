@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +28,6 @@
   a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
 
-  /* Nav */
   nav{
     position:sticky;top:0;z-index:100;
     background:rgba(10,14,20,0.85);
@@ -40,7 +40,6 @@
   nav ul a{color:var(--muted);font-size:0.92rem;font-weight:500;}
   nav ul a:hover{color:var(--accent);text-decoration:none;}
 
-  /* Hero */
   header.hero{
     padding:100px 5% 80px;
     max-width:1000px;margin:0 auto;
@@ -89,6 +88,46 @@
     padding-left:20px;
   }
 
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    max-width:760px;
+    margin-top:32px;
+  }
+  .stat{
+    background:var(--card);
+    padding:18px 16px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .stat:hover{
+    background:var(--bg-alt);
+    transform:translateY(-2px);
+  }
+  .stat-value{
+    font-family:'Consolas','Courier New',monospace;
+    font-weight:700;
+    font-size:clamp(1.3rem,2.4vw,1.6rem);
+    color:#fff;
+  }
+  .stat-value em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .stat-label{
+    font-size:0.78rem;
+    line-height:1.4;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  @media (max-width:640px){
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+  }
+
   section{
     padding:60px 5%;
     max-width:1000px;
@@ -109,7 +148,6 @@
     margin-bottom:36px;
   }
 
-  /* Project cards */
   .project{
     background:var(--card);
     border:1px solid var(--border);
@@ -138,6 +176,12 @@
     font-weight:700;
     margin-top:4px;
   }
+  .badge-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:flex-end;
+  }
   .impact-badge{
     background:var(--accent-dim);
     color:var(--accent);
@@ -147,6 +191,11 @@
     border-radius:20px;
     white-space:nowrap;
     height:fit-content;
+  }
+  .impact-badge.badge-role{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--accent2);
   }
   .project h4{
     font-size:0.82rem;
@@ -188,7 +237,6 @@
     color:var(--accent);
   }
 
-  /* Skills */
   .skills-cloud{
     display:flex;flex-wrap:wrap;gap:10px;
   }
@@ -201,7 +249,6 @@
     color:var(--text);
   }
 
-  /* Certifications */
   .cert-list{
     display:flex;
     flex-direction:column;
@@ -286,11 +333,32 @@
     <a href="https://github.com/hayathi20?tab=repositories" target="_blank" rel="noopener">GitHub</a>
   </div>
   <p class="overview" id="overview">
-    I develop and deploy production-grade automation systems that eliminate manual admin work across enterprise CRM environments.
-    At iBuild Building Solutions, I progressed from ICT Intern to AI Automation Engineer by independently building
-    production-grade cost estimation, lead intelligence, and sales analytics systems — each replacing a slow, manual,
-    error-prone process with something automated, fast, and reliable.
+    I turn slow, manual, error-prone business processes into fast, automated, reliable systems. At iBuild Building Solutions,
+    I progressed from ICT Intern to AI Automation Engineer by independently designing and shipping production-grade systems
+    now running core parts of the business — including a lead automation pipeline that cut manual deduplication workload by 35%,
+    a cost-estimation engine automating 600+ priced line items with transaction-safe live quoting, and a real-time analytics
+    dashboard tracking 500+ active projects. Also SIEM-focused: reduced false positives by 30% through detection tuning
+    (Wazuh + Elasticsearch + Kibana) on a multi-tenant AWS security platform. AWS Certified Solutions Architect (Associate).
   </p>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-value"><em>35%</em> ↓</div>
+      <div class="stat-label">manual workload cut via automated lead pipeline</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">600<em>+</em></div>
+      <div class="stat-label">priced line items automated in live quoting engine</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">500<em>+</em></div>
+      <div class="stat-label">active projects tracked in real time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><em>30%</em> ↓</div>
+      <div class="stat-label">false positives via SIEM detection tuning</div>
+    </div>
+  </div>
 </header>
 
 <section id="projects">
@@ -397,7 +465,10 @@
         <div class="project-num">05</div>
         <h3>Multi-Tenant Security Monitoring Platform</h3>
       </div>
-      <div class="impact-badge">−30% false positives</div>
+      <div class="badge-group">
+        <div class="impact-badge">−30% false positives</div>
+        <div class="impact-badge badge-role">Work Experience — Logic Weave</div>
+      </div>
     </div>
     <h4>The Problem</h4>
     <p class="problem-text">As a Security Analyst Intern at Logic Weave, client environments needed real-time threat detection without cross-tenant data exposure — and existing alerting was noisy enough to slow down real incident response.</p>
@@ -555,5 +626,4 @@
 </script>
 
 </body>
-</html>
 </html>
