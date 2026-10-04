@@ -1,581 +1,571 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noor Hayathi Jamal Mohammed — Portfolio</title>
+<title>Noor Hayathi Jamal Mohammed — AI Automation Engineer</title>
+<meta name="description" content="AI Automation Engineer in Melbourne building LLM-powered automation, API and MCP integrations, and secure cloud systems.">
 <style>
   :root{
-    --bg:#0a0e14;
-    --bg-alt:#0f1520;
-    --card:#121926;
-    --border:#1e2836;
-    --text:#dbe4ee;
-    --muted:#8a97a8;
-    --accent:#5eead4;
-    --accent-dim:#2dd4bf33;
-    --accent2:#60a5fa;
+    --bg:#0a0e14; --bg-alt:#0f1520; --card:#121926; --card-hi:#16202f;
+    --border:#1e2836; --text:#dbe4ee; --muted:#8a97a8;
+    --accent:#5eead4; --accent-dim:#2dd4bf33; --accent2:#60a5fa; --accent2-dim:#60a5fa26;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
-    line-height:1.6;
-  }
+  html{scroll-behavior:smooth;scroll-padding-top:70px;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;line-height:1.6;overflow-x:hidden;}
   a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
+  button{font:inherit;cursor:pointer;}
+  .mono{font-family:'Consolas','Courier New',monospace;}
 
-  nav{
-    position:sticky;top:0;z-index:100;
-    background:rgba(10,14,20,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-    padding:16px 5%;
-    display:flex;justify-content:flex-end;align-items:center;
-  }
-  nav ul{list-style:none;display:flex;gap:28px;}
-  nav ul a{color:var(--muted);font-size:0.92rem;font-weight:500;}
+  /* progress bar + nav */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200;}
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,14,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .brand{color:#fff;font-weight:700;font-size:.95rem;}
+  .brand span{color:var(--accent);}
+  nav ul{list-style:none;display:flex;gap:24px;}
+  nav ul a{color:var(--muted);font-size:.9rem;font-weight:500;padding-bottom:4px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
   nav ul a:hover{color:var(--accent);text-decoration:none;}
+  nav ul a.active{color:var(--accent);border-color:var(--accent);}
 
-  header.hero{
-    padding:100px 5% 80px;
-    max-width:1000px;margin:0 auto;
-    text-align:left;
-  }
-  h1{
-    font-size:clamp(2rem,5vw,3.2rem);
-    color:#fff;
-    font-weight:800;
-    line-height:1.15;
-    margin-bottom:14px;
-  }
-  .role{
-    font-size:1.15rem;
-    color:var(--accent2);
-    font-weight:600;
-    margin-bottom:20px;
-  }
-  .location{
-    color:var(--muted);
-    font-size:0.95rem;
-    margin-bottom:28px;
-  }
-  .contact-row{
-    display:flex;flex-wrap:wrap;gap:14px;
-    margin-bottom:32px;
-  }
-  .contact-row a{
-    border:1px solid var(--border);
-    padding:8px 16px;
-    border-radius:6px;
-    font-size:0.88rem;
-    color:var(--text);
-    transition:all .2s;
-  }
-  .contact-row a:hover{
-    border-color:var(--accent);
-    color:var(--accent);
-    text-decoration:none;
-  }
-  .overview{
-    color:var(--muted);
-    font-size:1.02rem;
-    max-width:760px;
-    border-left:2px solid var(--accent-dim);
-    padding-left:20px;
-  }
+  /* hero */
+  header.hero{position:relative;padding:90px 5% 70px;max-width:1000px;margin:0 auto;}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;pointer-events:none;}
+  .hello{color:var(--accent);font-size:.9rem;margin-bottom:10px;}
+  h1{font-size:clamp(2rem,5vw,3.2rem);color:#fff;font-weight:800;line-height:1.15;margin-bottom:12px;}
+  .role{font-size:1.2rem;color:#fff;font-weight:600;margin-bottom:6px;}
+  .typed{font-size:1.05rem;color:var(--accent2);min-height:1.7em;margin-bottom:18px;}
+  .typed .cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0}}
+  .location{color:var(--muted);font-size:.95rem;margin-bottom:24px;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px;}
+  .contact-row a,.contact-row button{border:1px solid var(--border);background:transparent;padding:8px 16px;border-radius:6px;font-size:.88rem;color:var(--text);transition:all .2s;}
+  .contact-row a:hover,.contact-row button:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-1px);}
+  .contact-row .primary{background:var(--accent);border-color:var(--accent);color:#04211c;font-weight:600;}
+  .contact-row .primary:hover{color:#04211c;filter:brightness(1.08);}
+  .overview{color:var(--muted);font-size:1.02rem;max-width:760px;border-left:2px solid var(--accent-dim);padding-left:20px;}
+  .overview strong{color:var(--text);font-weight:600;}
 
-  .stats-row{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:1px;
-    background:var(--border);
-    border:1px solid var(--border);
-    border-radius:10px;
-    overflow:hidden;
-    max-width:760px;
-    margin-top:32px;
-  }
-  .stat{
-    background:var(--card);
-    padding:18px 16px;
-    transition:background .2s ease, transform .2s ease;
-  }
-  .stat:hover{
-    background:var(--bg-alt);
-    transform:translateY(-2px);
-  }
-  .stat-value{
-    font-family:'Consolas','Courier New',monospace;
-    font-weight:700;
-    font-size:clamp(1.3rem,2.4vw,1.6rem);
-    color:#fff;
-  }
-  .stat-value em{
-    font-style:normal;
-    color:var(--accent);
-  }
-  .stat-label{
-    font-size:0.78rem;
-    line-height:1.4;
-    color:var(--muted);
-    margin-top:6px;
-  }
-  @media (max-width:640px){
-    .stats-row{grid-template-columns:repeat(2,1fr);}
-  }
+  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;max-width:860px;margin-top:32px;}
+  .stat{background:var(--card);padding:18px 16px;transition:background .2s,transform .2s;}
+  .stat:hover{background:var(--card-hi);}
+  .stat-value{font-family:'Consolas','Courier New',monospace;font-weight:700;font-size:clamp(1.3rem,2.4vw,1.6rem);color:#fff;}
+  .stat-value em{font-style:normal;color:var(--accent);}
+  .stat-label{font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:6px;}
 
-  section{
-    padding:60px 5%;
-    max-width:1000px;
-    margin:0 auto;
-  }
-  .section-title{
-    font-size:0.85rem;
-    text-transform:uppercase;
-    letter-spacing:2px;
-    color:var(--accent);
-    font-family:'Consolas','Courier New',monospace;
-    margin-bottom:8px;
-  }
-  .section-heading{
-    font-size:1.8rem;
-    color:#fff;
-    font-weight:700;
-    margin-bottom:36px;
-  }
+  section{padding:64px 5%;max-width:1000px;margin:0 auto;}
+  .section-title{font-size:.85rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-family:'Consolas','Courier New',monospace;margin-bottom:8px;}
+  .section-heading{font-size:1.8rem;color:#fff;font-weight:700;margin-bottom:12px;}
+  .section-intro{color:var(--muted);margin-bottom:32px;max-width:720px;}
 
-  .project{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:32px;
-    margin-bottom:24px;
-    transition:border-color .2s, transform .2s;
-  }
-  .project:hover{
-    border-color:var(--accent-dim);
-    transform:translateY(-2px);
-  }
-  .project-head{
-    display:flex;justify-content:space-between;align-items:flex-start;
-    gap:16px;flex-wrap:wrap;
-    margin-bottom:16px;
-  }
-  .project-num{
-    font-family:'Consolas','Courier New',monospace;
-    color:var(--accent);
-    font-size:0.85rem;
-  }
-  .project h3{
-    font-size:1.3rem;
-    color:#fff;
-    font-weight:700;
-    margin-top:4px;
-  }
-  .badge-group{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    align-items:flex-end;
-  }
-  .impact-badge{
-    background:var(--accent-dim);
-    color:var(--accent);
-    font-size:0.8rem;
-    font-weight:600;
-    padding:6px 14px;
-    border-radius:20px;
-    white-space:nowrap;
-    height:fit-content;
-  }
-  .impact-badge.badge-role{
-    background:transparent;
-    border:1px solid var(--border);
-    color:var(--accent2);
-  }
-  .project h4{
-    font-size:0.82rem;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    color:var(--muted);
-    margin:18px 0 8px;
-  }
-  .project p, .project li{
-    color:var(--text);
-    font-size:0.96rem;
-  }
-  .project ul{
-    padding-left:20px;
-    margin-top:4px;
-  }
+  /* pipeline explorer */
+  .pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative;}
+  .step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 10px;text-align:center;color:var(--text);transition:all .2s;}
+  .step:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:12px;height:2px;background:var(--border);}
+  .step .ico{font-size:1.4rem;display:block;margin-bottom:6px;}
+  .step .num{font-size:.7rem;color:var(--muted);}
+  .step .lbl{font-size:.88rem;font-weight:600;display:block;}
+  .step:hover{border-color:var(--accent-dim);transform:translateY(-2px);}
+  .step.active{border-color:var(--accent);background:var(--card-hi);box-shadow:0 0 0 1px var(--accent),0 8px 24px -10px var(--accent);}
+  .step.active .lbl{color:var(--accent);}
+  .step.done:not(:last-child)::after{background:var(--accent);}
+  .step-panel{margin-top:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;min-height:150px;}
+  .step-panel h3{color:#fff;font-size:1.1rem;margin-bottom:6px;}
+  .step-panel p{color:var(--muted);}
+  .step-panel .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+  .step-panel .tags span,.stack span{background:var(--bg-alt);border:1px solid var(--border);color:var(--accent2);font-size:.78rem;font-family:'Consolas','Courier New',monospace;padding:5px 10px;border-radius:5px;}
+  .pipe-ctrl{display:flex;gap:10px;margin-top:14px;align-items:center;}
+  .pipe-ctrl button{background:transparent;border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:6px;font-size:.85rem;}
+  .pipe-ctrl button:hover{border-color:var(--accent);color:var(--accent);}
+  .pipe-ctrl small{color:var(--muted);}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .filters button{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:20px;font-size:.85rem;transition:all .2s;}
+  .filters button:hover{color:var(--text);border-color:var(--accent-dim);}
+  .filters button.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
+  .filters button .count{opacity:.7;margin-left:4px;}
+  .filter-note{color:var(--muted);font-size:.85rem;min-height:1.5em;margin-bottom:18px;}
+  .filter-note button{background:none;border:none;color:var(--accent);text-decoration:underline;font-size:.85rem;}
+
+  /* projects */
+  .project{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 30px;margin-bottom:18px;transition:border-color .25s,transform .25s,opacity .3s;}
+  .project:hover{border-color:var(--accent-dim);transform:translateY(-2px);}
+  .project.hidden{display:none;}
+  .project.match{border-color:var(--accent);}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+  .project-num{font-family:'Consolas','Courier New',monospace;color:var(--accent);font-size:.85rem;}
+  .project h3{font-size:1.3rem;color:#fff;font-weight:700;margin-top:4px;}
+  .badge-group{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+  .impact-badge{background:var(--accent-dim);color:var(--accent);font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:20px;white-space:nowrap;}
+  .impact-badge.badge-role{background:transparent;border:1px solid var(--border);color:var(--accent2);}
+  .project h4{font-size:.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 0 6px;}
+  .project p,.project li{color:var(--text);font-size:.96rem;}
+  .problem-text{color:var(--muted)!important;}
+  .project ul{padding-left:20px;margin-top:4px;}
   .project li{margin-bottom:6px;}
-  .problem-text{color:var(--muted);}
-  .stack{
-    display:flex;flex-wrap:wrap;gap:8px;
-    margin-top:18px;
-  }
-  .stack span{
-    background:var(--bg-alt);
-    border:1px solid var(--border);
-    color:var(--accent2);
-    font-size:0.78rem;
-    font-family:'Consolas','Courier New',monospace;
-    padding:5px 10px;
-    border-radius:5px;
-  }
-  .project-link{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top:16px;
-    font-size:0.85rem;
-    font-weight:600;
-    color:var(--accent);
-  }
+  .details{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;}
+  .details>div{overflow:hidden;}
+  .project.open .details{grid-template-rows:1fr;}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .stack span.hit{border-color:var(--accent);color:var(--accent);}
+  .project-foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:16px;}
+  .toggle{background:none;border:none;color:var(--accent);font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:0;}
+  .toggle .chev{display:inline-block;transition:transform .3s;}
+  .project.open .toggle .chev{transform:rotate(180deg);}
+  .project-link{font-size:.88rem;font-weight:600;}
 
-  .skills-cloud{
-    display:flex;flex-wrap:wrap;gap:10px;
-  }
-  .skills-cloud span{
-    background:var(--card);
-    border:1px solid var(--border);
-    padding:10px 18px;
-    border-radius:8px;
-    font-size:0.9rem;
-    color:var(--text);
-  }
+  /* skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+  .skill-group{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .skill-group h3{color:#fff;font-size:1rem;margin-bottom:12px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:var(--bg-alt);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-size:.85rem;transition:all .2s;}
+  .chip:hover{border-color:var(--accent);color:var(--accent);}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#04211c;}
+  .chip[data-skill=""]{cursor:default;}
+  .chip[data-skill=""]:hover{border-color:var(--border);color:var(--text);}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:14px;}
 
-  .cert-list{
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-  }
-  .cert{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:20px 24px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .cert-name{
-    color:#fff;
-    font-weight:700;
-    font-size:1rem;
-    margin-bottom:4px;
-  }
-  .cert-code{
-    color:var(--accent);
-    font-family:'Consolas','Courier New',monospace;
-    font-size:0.8rem;
-  }
-  .cert-date{
-    color:var(--muted);
-    font-size:0.85rem;
-    white-space:nowrap;
-    border:1px solid var(--border);
-    padding:6px 14px;
-    border-radius:20px;
-  }
+  /* terminal */
+  .terminal{background:#05080d;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -20px #000;}
+  .terminal-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0d131c;border-bottom:1px solid var(--border);font:600 .75rem Consolas,'Courier New',monospace;color:var(--muted);}
+  .dots{display:flex;gap:6px;margin-right:6px;}
+  .dots i{width:11px;height:11px;border-radius:50%;display:block;}
+  .dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+  .terminal-output{height:300px;overflow-y:auto;padding:16px;font:500 .84rem/1.7 Consolas,'Courier New',monospace;color:#a9b7c8;}
+  .terminal-output .cmd{color:#fff;margin-top:10px;}
+  .terminal-output .cmd b{color:var(--accent);font-weight:600;}
+  .terminal-output .hl{color:var(--accent);}
+  .terminal-output .k{color:var(--accent2);}
+  .terminal-output .err{color:#f87171;}
+  .terminal-output a{color:var(--accent);text-decoration:underline;}
+  .terminal-input{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);font:500 .84rem Consolas,'Courier New',monospace;color:var(--accent);}
+  .terminal-input label{white-space:nowrap;}
+  .terminal-input input{background:none;border:0;outline:0;color:#fff;font:inherit;width:100%;caret-color:var(--accent);}
+  .term-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .term-chips button{background:var(--card);border:1px solid var(--border);color:var(--accent2);font:500 .78rem Consolas,'Courier New',monospace;padding:5px 10px;border-radius:5px;}
+  .term-chips button:hover{border-color:var(--accent);color:var(--accent);}
+  @media (max-width:640px){.terminal-output{height:260px;font-size:.78rem;}.terminal-input label{display:none;}}
 
-  footer{
-    padding:50px 5% 60px;
-    text-align:center;
-    border-top:1px solid var(--border);
-    margin-top:40px;
-  }
-  footer p{color:var(--muted);font-size:0.88rem;}
-  footer .contact-row{justify-content:center;margin-bottom:20px;}
+  /* timeline */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),var(--border));}
+  .t-item{position:relative;margin-bottom:14px;}
+  .t-item::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);transition:all .2s;}
+  .t-item.now::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim);}
+  .t-btn{width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;color:var(--text);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;transition:border-color .2s;}
+  .t-btn:hover,.t-item.open .t-btn{border-color:var(--accent-dim);}
+  .t-btn strong{color:#fff;}
+  .t-btn .when{color:var(--muted);font-size:.85rem;font-family:'Consolas','Courier New',monospace;}
+  .t-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s;}
+  .t-body>div{overflow:hidden;color:var(--muted);font-size:.93rem;padding:0 18px;}
+  .t-item.open .t-body{grid-template-rows:1fr;}
+  .t-item.open .t-body>div{padding:10px 18px 4px;}
 
-  .fade-in{
-    opacity:0;
-    transform:translateY(16px);
-    transition:opacity .6s ease, transform .6s ease;
-  }
-  .fade-in.visible{
-    opacity:1;
-    transform:translateY(0);
-  }
+  /* certs */
+  .cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+  .cert{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;transition:transform .2s,border-color .2s;}
+  .cert:hover{transform:translateY(-2px);border-color:var(--accent-dim);}
+  .cert-name{color:#fff;font-weight:700;font-size:1rem;margin-bottom:6px;}
+  .cert-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;}
+  .cert-code{color:var(--accent);font-family:'Consolas','Courier New',monospace;font-size:.8rem;}
+  .cert-date{color:var(--muted);font-size:.8rem;border:1px solid var(--border);padding:3px 12px;border-radius:20px;}
+  .cert.studying .cert-date{color:var(--accent2);border-color:var(--accent2-dim);}
 
+  footer{padding:56px 5% 60px;text-align:center;border-top:1px solid var(--border);margin-top:30px;}
+  footer h2{color:#fff;font-size:1.6rem;margin-bottom:8px;}
+  footer p{color:var(--muted);font-size:.92rem;}
+  footer .contact-row{justify-content:center;margin:22px 0;}
+
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--accent);color:#04211c;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:8px;opacity:0;transition:all .3s;z-index:300;pointer-events:none;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+  #top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--accent);font-size:1.1rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:150;}
+  #top.show{opacity:1;pointer-events:auto;}
+  #top:hover{border-color:var(--accent);}
+
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .fade-in.visible{opacity:1;transform:none;}
+
+  @media (max-width:820px){
+    .pipeline{grid-template-columns:repeat(3,1fr);}
+    .step:nth-child(3)::after{display:none;}
+  }
   @media (max-width:640px){
-    nav ul{gap:14px;}
-    nav ul a{font-size:0.82rem;}
-    header.hero{padding:70px 6% 50px;}
+    nav{padding:12px 5%;}
+    .brand{display:none;}
+    nav ul{gap:14px;overflow-x:auto;width:100%;}
+    nav ul a{font-size:.8rem;white-space:nowrap;}
+    header.hero{padding:60px 6% 50px;}
+    .project{padding:22px 20px;}
+    .badge-group{align-items:flex-start;}
+    .pipeline{grid-template-columns:repeat(2,1fr);}
+    .step::after{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+    .fade-in{opacity:1;transform:none;}
   }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <nav>
+  <div class="brand">Noor<span>.</span></div>
   <ul>
-    <li><a href="#overview">Overview</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How I Automate</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#terminal">Terminal</a></li>
+    <li><a href="#journey">Journey</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<header class="hero">
+<header class="hero" id="about">
+  <canvas id="net"></canvas>
+  <div class="hello mono">// hello, I'm</div>
   <h1>Noor Hayathi Jamal Mohammed</h1>
-  <div class="role">AI Automation Engineer · Cyber Security Graduate · CRM Systems Developer</div>
-  <div class="location">📍 Melbourne, Australia</div>
+  <div class="role">AI Automation Engineer</div>
+  <div class="typed"><span id="typed"></span><span class="cursor"></span></div>
+  <div class="location">📍 Melbourne, Australia · Open to AI automation, integration and cloud roles</div>
   <div class="contact-row">
-    <a href="mailto:hayathi06@gmail.com">✉ hayathi06@gmail.com</a>
-    <a href="https://linkedin.com/in/noor-hayathi-jamal-mohammed-b71269252" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/hayathi20?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+    <a class="primary" href="mailto:hayathi06@gmail.com">✉ Get in touch</a>
+    <button id="copyEmail" type="button">Copy email</button>
+    <a href="https://www.linkedin.com/in/noor-hayathi-jamal-mohammed-b71269252/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/hayathi06" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <p class="overview" id="overview">
-    I turn slow, manual, error-prone business processes into fast, automated, reliable systems. At iBuild Building Solutions,
-    I progressed from ICT Intern to AI Automation Engineer by independently designing and shipping production-grade systems
-    now running core parts of the business — including a lead automation pipeline that cut manual deduplication workload by 35%,
-    a cost-estimation engine automating 600+ priced line items with transaction-safe live quoting, and a real-time analytics
-    dashboard tracking 500+ active projects. Also SIEM-focused: reduced false positives by 30% through detection tuning
-    (Wazuh + Elasticsearch + Kibana) on a multi-tenant AWS security platform. AWS Certified Solutions Architect (Associate).
+  <p class="overview">
+    I turn slow, manual business processes into fast, reliable automation. As the <strong>sole IT engineer at iBuild Building Solutions</strong>,
+    I connect AI models to the business's CRM, email and marketing systems through <strong>API and MCP integrations</strong>, and I also own the
+    servers, code deployment through GitHub, Microsoft 365, security and the move to the cloud. I'm currently leading the rollout of AI
+    assistants across the business so every team can automate its own repetitive work. AWS Solutions Architect certified, with a Master of
+    Cyber Security from RMIT.
   </p>
 
   <div class="stats-row">
-    <div class="stat">
-      <div class="stat-value"><em>35%</em> ↓</div>
-      <div class="stat-label">manual workload cut via automated lead pipeline</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">600<em>+</em></div>
-      <div class="stat-label">priced line items automated in live quoting engine</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value">500<em>+</em></div>
-      <div class="stat-label">active projects tracked in real time</div>
-    </div>
-    <div class="stat">
-      <div class="stat-value"><em>30%</em> ↓</div>
-      <div class="stat-label">false positives via SIEM detection tuning</div>
-    </div>
+    <div class="stat"><div class="stat-value"><span class="count" data-to="2">0</span>h <em>→</em> <span class="count" data-to="5">0</span>m</div><div class="stat-label">daily manual admin, automated</div></div>
+    <div class="stat"><div class="stat-value"><em><span class="count" data-to="35">0</span>%</em> ↓</div><div class="stat-label">fewer duplicate leads</div></div>
+    <div class="stat"><div class="stat-value"><span class="count" data-to="500">0</span><em>+</em></div><div class="stat-label">active projects tracked live</div></div>
+    <div class="stat"><div class="stat-value"><span class="count" data-to="600">0</span><em>+</em></div><div class="stat-label">priced line items in the quoting engine</div></div>
+    <div class="stat"><div class="stat-value"><em><span class="count" data-to="30">0</span>%</em> ↓</div><div class="stat-label">false positives from SIEM tuning</div></div>
   </div>
 </header>
+
+<section id="how">
+  <div class="section-title">How I Automate</div>
+  <div class="section-heading">Follow a lead through the system</div>
+  <p class="section-intro">This is the lead pipeline I built at iBuild. Click each stage, or press play, to see what happens from the moment an enquiry arrives.</p>
+
+  <div class="pipeline" role="tablist" aria-label="Lead automation pipeline">
+    <button class="step" role="tab" data-i="0"><span class="ico">📥</span><span class="num mono">01</span><span class="lbl">Capture</span></button>
+    <button class="step" role="tab" data-i="1"><span class="ico">🛡️</span><span class="num mono">02</span><span class="lbl">Screen</span></button>
+    <button class="step" role="tab" data-i="2"><span class="ico">🧠</span><span class="num mono">03</span><span class="lbl">Classify</span></button>
+    <button class="step" role="tab" data-i="3"><span class="ico">🔍</span><span class="num mono">04</span><span class="lbl">De-duplicate</span></button>
+    <button class="step" role="tab" data-i="4"><span class="ico">📍</span><span class="num mono">05</span><span class="lbl">Allocate</span></button>
+    <button class="step" role="tab" data-i="5"><span class="ico">🚀</span><span class="num mono">06</span><span class="lbl">Act</span></button>
+  </div>
+  <div class="step-panel" role="tabpanel" aria-live="polite">
+    <h3 id="stepTitle"></h3>
+    <p id="stepText"></p>
+    <div class="tags" id="stepTags"></div>
+  </div>
+  <div class="pipe-ctrl">
+    <button id="playBtn" type="button">▶ Play</button>
+    <small>Before: over 2 hours of daily admin. After: under 5 minutes.</small>
+  </div>
+</section>
 
 <section id="projects">
   <div class="section-title">Selected Work</div>
   <div class="section-heading">Project Portfolio</div>
+  <p class="section-intro">Filter by area, or pick a skill further down to see which projects use it. Open any card for the full build details.</p>
 
-  <div class="project fade-in">
+  <div class="filters" id="filters">
+    <button class="on" data-cat="all">All</button>
+    <button data-cat="ai">AI &amp; Automation</button>
+    <button data-cat="data">Data &amp; Analytics</button>
+    <button data-cat="cloud">Cloud &amp; Security</button>
+  </div>
+  <div class="filter-note" id="filterNote"></div>
+
+  <article class="project fade-in" data-cat="ai data" data-skills="php vtiger llm apis workflow sql">
     <div class="project-head">
-      <div>
-        <div class="project-num">01</div>
-        <h3>Omnichannel Lead Deduplication Pipeline</h3>
-      </div>
-      <div class="impact-badge">−35% manual workload</div>
+      <div><div class="project-num">01</div><h3>Omnichannel Lead Deduplication Pipeline</h3></div>
+      <div class="impact-badge">−35% duplicate leads</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Leads arrived from multiple channels — email, web forms, phone — with no way to catch duplicates before they hit the sales team. Reps were manually cross-checking new leads against existing records, and older/historical leads had never been checked at all.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>A 9-criteria automated duplicate-detection engine inside Vtiger CRM, checking email, phone, and contact records against each other in real time.</li>
-      <li>Logic that guarantees leads are never matched against themselves, and surfaces the exact reason for a match — not just a yes/no flag — so staff get an actionable result instead of a black box.</li>
-      <li>Extended the same detection logic to historical records, closing a gap where legacy leads had never been checked under the old manual process.</li>
-      <li>Scaled the whole system into a full omnichannel pipeline: Gmail → Gemini AI classification → Google Sheets → Make.com → Vtiger, so leads from every channel are triaged and de-duplicated automatically as they arrive.</li>
-    </ul>
+    <p class="problem-text">Leads arrived from email, web forms and phone with no way to catch duplicates before they reached the sales team. Reps cross-checked new leads by hand, and historical leads had never been checked at all.</p>
     <h4>Impact</h4>
-    <p>Reduced manual lead-deduplication workload by roughly <strong>35%</strong> — equivalent to freeing up the manual review effort of a 3-person team — while closing a data-quality gap that had let historical duplicates slip through for years.</p>
-    <div class="stack">
-      <span>PHP</span><span>Vtiger CRM</span><span>Google Apps Script</span><span>Gemini API</span><span>Google Sheets</span><span>Make.com</span><span>Data Integrity</span>
-    </div>
-  </div>
+    <p>Reduced duplicate leads by <strong>35%</strong> and replaced manual review with near-instant automated checks, while closing a data-quality gap in historical records.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>A 9-criteria automated duplicate-detection engine inside Vtiger CRM, checking email, phone and contact records against each other in real time.</li>
+        <li>Logic that never matches a lead against itself and shows the exact reason for a match, so staff get an actionable result instead of a black box.</li>
+        <li>Extended the same checks to historical records that had never been reviewed under the old manual process.</li>
+        <li>Scaled it into an omnichannel pipeline: Gmail → Gemini AI classification → Google Sheets → Make.com → Vtiger, so every lead is triaged and checked as it arrives.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>PHP</span><span>Vtiger CRM</span><span>Google Apps Script</span><span>Gemini API</span><span>Make.com</span><span>MySQL</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="ai" data-skills="llm mcp apis m365 workflow github">
     <div class="project-head">
-      <div>
-        <div class="project-num">02</div>
-        <h3>21-Day AI Automation Challenge</h3>
-      </div>
-      <div class="impact-badge">2hrs → 5min</div>
+      <div><div class="project-num">02</div><h3>LLM Integrations &amp; AI Assistant Rollout</h3></div>
+      <div class="impact-badge">Business-wide</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Three separate manual processes — lead processing, sales-agent assignment, and project setup — were consuming over 2 hours of admin time every day, with no integration between the CRM and the tools (Basecamp, Trello) the business runs projects on.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>A two-stage automation pipeline: Stage 1 checks every incoming lead for duplicates; Stage 2 fires only on signed contracts, auto-creating Basecamp projects and Trello cards with AI-generated summaries.</li>
-      <li>A location-aware agent-assignment system that recommends the best-suited sales agent per project based on proximity and current workload — replacing manual allocation decisions entirely.</li>
-      <li>Diagnosed and resolved a critical AI-gateway security block that was silently preventing the Basecamp integration from working, redesigning the architecture independently under time pressure.</li>
-    </ul>
+    <p class="problem-text">Staff spent time on repetitive tasks such as sorting inbound emails and screening spam enquiries, and there was no shared, safe way for teams to use AI in their own work.</p>
     <h4>Impact</h4>
-    <p>Took a process that ate over <strong>2 hours of daily manual admin</strong> and brought it down to <strong>under 5 minutes</strong> of fully automated execution — delivered solo within a 21-day build window.</p>
-    <div class="stack">
-      <span>PHP</span><span>Vtiger CRM</span><span>Gemini API</span><span>Basecamp API</span><span>Trello API</span>
-    </div>
-  </div>
+    <p>AI now handles first-pass email classification and enquiry screening, and teams across the business are being given AI assistants to automate their own repetitive work.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>LLM-powered classification of inbound emails, extracting names and enquiry types and routing them into the CRM.</li>
+        <li>AI screening of web enquiries for spam before they create CRM records.</li>
+        <li>API and MCP integrations connecting AI models to the CRM, email, marketing and event systems.</li>
+        <li>Leading the rollout of shared AI assistant access across business teams, including setup and showing staff how to automate their own tasks.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>LLMs</span><span>MCP</span><span>REST APIs</span><span>Claude</span><span>Gemini</span><span>Microsoft 365</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="ai" data-skills="php vtiger llm apis workflow">
     <div class="project-head">
-      <div>
-        <div class="project-num">03</div>
-        <h3>Automated Cost Estimation Engine</h3>
-      </div>
+      <div><div class="project-num">03</div><h3>21-Day AI Automation Challenge</h3></div>
+      <div class="impact-badge">2 hrs → 5 min</div>
+    </div>
+    <h4>The Problem</h4>
+    <p class="problem-text">Lead processing, sales-agent assignment and project setup were three separate manual processes taking over 2 hours of admin every day, with no link between the CRM and the project tools (Basecamp, Trello).</p>
+    <h4>Impact</h4>
+    <p>Cut over <strong>2 hours of daily manual admin</strong> to <strong>under 5 minutes</strong> of automated execution, delivered solo within 21 days.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>A two-stage pipeline: stage 1 checks every incoming lead for duplicates; stage 2 runs only on signed contracts, creating Basecamp projects and Trello cards with AI-generated summaries.</li>
+        <li>A location-aware assignment system recommending the best-suited sales agent by proximity and current workload.</li>
+        <li>Diagnosed and resolved a critical AI-gateway security block that was silently stopping the Basecamp integration, redesigning the architecture under time pressure.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>PHP</span><span>Vtiger CRM</span><span>Gemini API</span><span>Basecamp API</span><span>Trello API</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
+
+  <article class="project fade-in" data-cat="data" data-skills="php sql vtiger">
+    <div class="project-head">
+      <div><div class="project-num">04</div><h3>Automated Cost Estimation Engine</h3></div>
       <div class="impact-badge">600+ priced line items</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Generating a home-build quote meant manually looking up pricing across 101 different designs and 6 states — a slow process prone to pricing errors and inconsistent quotes.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>A production-grade pricing engine (600+ priced line items across 101 designs × 6 states) deployed directly inside Vtiger CRM.</li>
-      <li>Transaction-safe quote generation, so a failed step never leaves a half-created quote in the system.</li>
-      <li>Automated PDF output, so a finished quote is ready to send the moment it's generated — no manual formatting step.</li>
-      <li>A companion delivery-cost estimator using a zone-based distance model across 100+ destinations, fully integrated into the live quoting workflow.</li>
-    </ul>
+    <p class="problem-text">Quoting a home build meant looking up prices by hand across 101 designs and 6 states, which was slow and prone to pricing errors.</p>
     <h4>Impact</h4>
-    <p>Replaced a manual, error-prone quoting process with a transaction-safe system that generates a complete, accurate quote — including delivery costs — in a few clicks instead of a manual lookup-and-calculate process.</p>
-    <div class="stack">
-      <span>PHP</span><span>MySQL</span><span>Vtiger CRM</span><span>PDF generation</span><span>Transaction Safety</span>
-    </div>
-  </div>
+    <p>A complete, accurate quote, including delivery, now takes a few clicks instead of a manual lookup-and-calculate process.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>A production pricing engine (600+ priced line items across 101 designs × 6 states) inside Vtiger CRM.</li>
+        <li>Transaction-safe quote generation, so a failed step never leaves a half-created quote.</li>
+        <li>Automated PDF output, ready to send the moment the quote is generated.</li>
+        <li>A delivery-cost estimator using a zone-based distance model, built into the same quoting workflow.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>PHP</span><span>MySQL</span><span>Vtiger CRM</span><span>PDF generation</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="data" data-skills="php sql vtiger">
     <div class="project-head">
-      <div>
-        <div class="project-num">04</div>
-        <h3>Sales Territory &amp; Performance Analytics</h3>
-      </div>
-      <div class="impact-badge">500+ live projects tracked</div>
+      <div><div class="project-num">05</div><h3>Sales Territory &amp; Performance Analytics</h3></div>
+      <div class="impact-badge">500+ live projects</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Sales leadership had no real-time way to see which territories were converting well, or how individual salespeople were performing — reporting was manual and ad-hoc.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>A live analytics engine that calculates lead, contact, and project density and conversion rates within configurable radius zones (20km metro / 50km regional) across 500+ active projects.</li>
-      <li>A real-time Salesperson Performance Dashboard widget inside the CRM, surfacing win-rate and pipeline metrics without anyone having to pull a manual report.</li>
-      <li>Dashboard views split By Salesperson and By State, with Daily/Monthly/Yearly/YTD filters for flexible reporting.</li>
-    </ul>
+    <p class="problem-text">Sales leadership had no real-time view of which territories were converting or how each salesperson was performing. Reporting was manual and ad hoc.</p>
     <h4>Impact</h4>
-    <p>Gave sales leadership instant, always-current visibility into territory performance and conversion rates — replacing a reporting process that previously required manual data pulls.</p>
-    <div class="stack">
-      <span>PHP</span><span>MySQL</span><span>Vtiger CRM widgets</span><span>Haversine geolocation</span><span>Dashboard Design</span>
-    </div>
-  </div>
+    <p>Leadership now has instant, always-current visibility of territory performance and conversion rates, without manual data pulls.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>An analytics engine calculating lead, contact and project density and conversion rates within radius zones (20 km metro / 50 km regional) across 500+ active projects.</li>
+        <li>A real-time Salesperson Performance dashboard widget inside the CRM.</li>
+        <li>Views by salesperson and by state, with daily, monthly, yearly and year-to-date filters.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>PHP</span><span>MySQL</span><span>Vtiger CRM widgets</span><span>Haversine geolocation</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="cloud" data-skills="aws siem">
     <div class="project-head">
-      <div>
-        <div class="project-num">05</div>
-        <h3>Multi-Tenant Security Monitoring Platform</h3>
-      </div>
-      <div class="badge-group">
-        <div class="impact-badge">−30% false positives</div>
-        <div class="impact-badge badge-role">Work Experience — Logic Weave</div>
-      </div>
+      <div><div class="project-num">06</div><h3>Multi-Tenant Security Monitoring Platform</h3></div>
+      <div class="badge-group"><div class="impact-badge">−30% false positives</div><div class="impact-badge badge-role">Work experience · Logic Weave</div></div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">As a Security Analyst Intern at Logic Weave, client environments needed real-time threat detection without cross-tenant data exposure — and existing alerting was noisy enough to slow down real incident response.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>A multi-tenant Wazuh SIEM platform on AWS, processing 50,000+ security log events daily.</li>
-      <li>Custom detection rules and dashboards tracking AWS IAM activity and EC2 security events.</li>
-      <li>Tuned alert pipelines to cut through noise, and implemented RBAC with tenant-isolated dashboards so each client's data stayed fully separated.</li>
-    </ul>
+    <p class="problem-text">Client environments needed real-time threat detection without cross-tenant data exposure, and noisy alerts were slowing down incident response.</p>
     <h4>Impact</h4>
-    <p>Reduced false positives by <strong>30%</strong>, meaningfully improving how fast the team could investigate real incidents across multiple client environments at once.</p>
-    <div class="stack">
-      <span>Wazuh</span><span>AWS (IAM, EC2)</span><span>RBAC</span>
-    </div>
-  </div>
+    <p>Cut false positives by <strong>30%</strong>, so the team could investigate real incidents faster across several client environments.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>A multi-tenant Wazuh SIEM on AWS processing 50,000+ security log events a day.</li>
+        <li>Custom detection rules and dashboards tracking AWS IAM activity and EC2 security events.</li>
+        <li>Tuned alerting and implemented RBAC with tenant-isolated dashboards so each client's data stayed separate.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>Wazuh</span><span>AWS (IAM, EC2)</span><span>OpenSearch</span><span>RBAC</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="cloud" data-skills="aws siem linux">
     <div class="project-head">
-      <div>
-        <div class="project-num">06</div>
-        <h3>Multi-Tenant AWS Security Monitoring (Wazuh SIEM)</h3>
-      </div>
-      <div class="impact-badge">Personal Project</div>
+      <div><div class="project-num">07</div><h3>Multi-Tenant AWS Security Monitoring (Wazuh SIEM)</h3></div>
+      <div class="impact-badge">Personal project</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Centralizing and monitoring security logs across multiple AWS environments without cross-tenant data exposure requires a self-hosted SIEM architecture built and validated from the ground up.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>Deployed Wazuh on Linode to aggregate and centralize logs from two separate AWS accounts.</li>
-      <li>Enforced tenant isolation using OpenSearch Document Level Security alongside custom RBAC dashboards.</li>
-      <li>Audited IAM policies for least-privilege compliance and built automated SMTP alerting for real-time notification.</li>
-      <li>Executed a full server migration and disaster-recovery exercise to validate resilience.</li>
-    </ul>
+    <p class="problem-text">Monitoring security logs across several AWS environments without cross-tenant exposure needs a self-hosted SIEM architecture built and tested from the ground up.</p>
     <h4>Impact</h4>
-    <p>Delivered a working proof-of-concept multi-tenant SIEM demonstrating enterprise-grade log isolation and monitoring — the same architecture pattern used in production security operations.</p>
-    <div class="stack">
-      <span>AWS (EC2, S3, IAM, CloudWatch)</span><span>Wazuh SIEM</span><span>OpenSearch</span><span>Linux</span>
-    </div>
-    <a class="project-link" href="https://github.com/hayathi20/wazuh-siem-aws-integration" target="_blank" rel="noopener">↗ View on GitHub</a>
-  </div>
+    <p>A working proof of concept showing enterprise-style log isolation and monitoring across two AWS accounts.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>Deployed Wazuh on Linode to centralise logs from two separate AWS accounts.</li>
+        <li>Enforced tenant isolation with OpenSearch Document Level Security and custom RBAC dashboards.</li>
+        <li>Audited IAM policies for least privilege and built automated SMTP alerting.</li>
+        <li>Ran a full server migration and recovery exercise to test resilience.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>AWS (EC2, S3, IAM, CloudWatch)</span><span>Wazuh SIEM</span><span>OpenSearch</span><span>Linux</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button><a class="project-link" href="https://github.com/hayathi06/wazuh-siem-aws-integration" target="_blank" rel="noopener">↗ View on GitHub</a></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="cloud" data-skills="aws linux">
     <div class="project-head">
-      <div>
-        <div class="project-num">07</div>
-        <h3>Three-Tier Cloud Architecture &amp; Automated Deployment</h3>
-      </div>
-      <div class="impact-badge">Personal Project</div>
+      <div><div class="project-num">08</div><h3>Three-Tier Cloud Architecture &amp; Automated Deployment</h3></div>
+      <div class="impact-badge">Personal project</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Needed a production-style, secure, load-balanced architecture that properly isolates web, application, and database layers rather than running everything on a single exposed server.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>Provisioned a multi-AZ VPC with public, private, and isolated subnets.</li>
-      <li>Configured an Application Load Balancer with Route 53 routing and health-checked failover.</li>
-      <li>Deployed a Flask backend and Apache frontend across the isolated tiers.</li>
-      <li>Hardened the perimeter with layered security groups and a bastion host for secure SSH access.</li>
-    </ul>
+    <p class="problem-text">A production-style application needs its web, application and database layers isolated and load-balanced, not running on a single exposed server.</p>
     <h4>Impact</h4>
-    <p>Built a fully isolated, fault-tolerant three-tier architecture mirroring real-world production cloud deployments.</p>
-    <div class="stack">
-      <span>AWS (VPC, EC2, RDS, Route 53, NAT/IGW)</span><span>Python</span><span>Bash</span><span>SSH</span>
-    </div>
-    <a class="project-link" href="https://github.com/hayathi20/AWS-Cloud" target="_blank" rel="noopener">↗ View on GitHub</a>
-  </div>
+    <p>A fully isolated, fault-tolerant three-tier architecture that mirrors real production cloud deployments.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>A multi-AZ VPC with public, private and isolated database subnets.</li>
+        <li>An Application Load Balancer with Route 53 routing and health-checked failover.</li>
+        <li>An RDS MySQL backend behind a Flask application tier and Apache frontend.</li>
+        <li>Layered security groups and a bastion host for secure SSH access, with Bash bootstrap scripts for provisioning.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>AWS (VPC, EC2, RDS, Route 53)</span><span>Python</span><span>Bash</span><span>SSH</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button></div>
+  </article>
 
-  <div class="project fade-in">
+  <article class="project fade-in" data-cat="cloud" data-skills="risk">
     <div class="project-head">
-      <div>
-        <div class="project-num">08</div>
-        <h3>Risk Analysis &amp; Business Continuity Management Infrastructure</h3>
-      </div>
-      <div class="impact-badge">Personal Project</div>
+      <div><div class="project-num">09</div><h3>Risk Analysis &amp; Business Continuity Planning</h3></div>
+      <div class="impact-badge">Personal project</div>
     </div>
     <h4>The Problem</h4>
-    <p class="problem-text">Organizations need structured, defensible frameworks for assessing risk and planning for disruption — not ad hoc responses after something has already gone wrong.</p>
-    <h4>What I Built</h4>
-    <ul>
-      <li>Conducted quantitative and qualitative risk assessments using risk matrix modeling.</li>
-      <li>Evaluated mitigation protocols against cost-benefit trade-offs.</li>
-      <li>Formulated Business Impact Analyses (BIAs) and incident response blueprints aligned with ISO 27001/NIST-style defensive security standards.</li>
-    </ul>
+    <p class="problem-text">Organisations need structured frameworks for assessing risk and planning for disruption, rather than reacting after something goes wrong.</p>
     <h4>Impact</h4>
-    <p>Produced a complete risk and business continuity framework demonstrating structured, standards-aligned security planning.</p>
-    <div class="stack">
-      <span>Risk Matrix Modeling</span><span>BIA</span><span>DR Planning</span><span>Compliance Frameworks</span>
-    </div>
-    <a class="project-link" href="https://github.com/hayathi20/Risk-Management" target="_blank" rel="noopener">↗ View on GitHub</a>
-  </div>
+    <p>A complete risk and business continuity framework aligned with ISO 27001 and NIST-style standards.</p>
+    <div class="details"><div>
+      <h4>What I Built</h4>
+      <ul>
+        <li>Quantitative and qualitative risk assessments using risk matrix modelling.</li>
+        <li>Evaluation of mitigation options against cost-benefit trade-offs.</li>
+        <li>Business Impact Analyses and incident response plans.</li>
+      </ul>
+    </div></div>
+    <div class="stack"><span>Risk Matrix Modelling</span><span>BIA</span><span>DR Planning</span><span>Compliance Frameworks</span></div>
+    <div class="project-foot"><button class="toggle" type="button"><span class="lbl">Show build details</span> <span class="chev">▾</span></button><a class="project-link" href="https://github.com/hayathi06/Risk-Management" target="_blank" rel="noopener">↗ View on GitHub</a></div>
+  </article>
 </section>
 
 <section id="skills">
   <div class="section-title">Toolbox</div>
   <div class="section-heading">Core Skills</div>
-  <div class="skills-cloud">
-    <span>AI Automation &amp; Agentic Workflows</span>
-    <span>Vtiger CRM Architecture</span>
-    <span>PHP</span>
-    <span>Python</span>
-    <span>JavaScript</span>
-    <span>REST API Design</span>
-    <span>MySQL / SQL</span>
-    <span>Workflow Automation (Make.com, GAS)</span>
-    <span>Cyber Risk Assessment (ISO 27001 / NIST)</span>
-    <span>SIEM / Threat Detection</span>
-    <span>AWS Cloud Security</span>
-    <span>Server &amp; Infrastructure Management</span>
+  <p class="section-intro">Click a highlighted skill to jump to the projects where I've used it.</p>
+  <div class="skill-groups">
+    <div class="skill-group fade-in">
+      <h3>🤖 AI &amp; Automation</h3>
+      <div class="chips">
+        <button class="chip" data-skill="llm">LLMs (Claude, Gemini)</button>
+        <button class="chip" data-skill="mcp">MCP</button>
+        <button class="chip" data-skill="workflow">Workflow automation</button>
+        <span class="chip" data-skill="">AI agents</span>
+        <span class="chip" data-skill="">Prompt engineering</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <h3>🔌 Integration &amp; Development</h3>
+      <div class="chips">
+        <button class="chip" data-skill="apis">REST APIs</button>
+        <button class="chip" data-skill="php">PHP</button>
+        <button class="chip" data-skill="sql">MySQL / SQL</button>
+        <button class="chip" data-skill="vtiger">Vtiger CRM</button>
+        <button class="chip" data-skill="github">Git / GitHub deployment</button>
+        <span class="chip" data-skill="">Python</span>
+        <span class="chip" data-skill="">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <h3>☁️ Cloud &amp; IT Operations</h3>
+      <div class="chips">
+        <button class="chip" data-skill="aws">AWS</button>
+        <button class="chip" data-skill="m365">Microsoft 365</button>
+        <button class="chip" data-skill="linux">Linux servers</button>
+        <span class="chip" data-skill="">Docker</span>
+        <span class="chip" data-skill="">Cloud migration</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <h3>🔐 Security</h3>
+      <div class="chips">
+        <button class="chip" data-skill="siem">SIEM / threat detection</button>
+        <button class="chip" data-skill="risk">Risk &amp; BCP (ISO 27001 / NIST)</button>
+        <span class="chip" data-skill="">IAM &amp; least privilege</span>
+        <span class="chip" data-skill="">RBAC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="section-title">Interactive</div>
+  <div class="section-heading">Explore via terminal</div>
+  <p class="section-intro">Prefer the command line? Type a command, or click one below. Tab autocompletes and the up arrow recalls history.</p>
+  <div class="terminal fade-in">
+    <div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span>noor@portfolio:~</div>
+    <div class="terminal-output" id="termOut" aria-live="polite"></div>
+    <div class="terminal-input"><label for="termIn">noor@portfolio:~$</label><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="try: projects"></div>
+  </div>
+  <div class="term-chips" id="termChips">
+    <button type="button">help</button><button type="button">whoami</button><button type="button">projects</button><button type="button">open 2</button><button type="button">skills</button><button type="button">stack ai</button><button type="button">experience</button><button type="button">certs</button><button type="button">contact</button>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="section-title">Journey</div>
+  <div class="section-heading">From operations to AI automation</div>
+  <p class="section-intro">Eight years in procurement and operations taught me how businesses really run. Click any step for details.</p>
+  <div class="timeline">
+    <div class="t-item now fade-in open"><button class="t-btn" type="button"><span><strong>AI Automation Engineer</strong> · iBuild Building Solutions</span><span class="when">Apr 2026 – now</span></button>
+      <div class="t-body"><div>Sole IT engineer: LLM and API/MCP integrations, CRM automation, servers, GitHub deployment, Microsoft 365, security and cloud migration. Leading the AI assistant rollout. Also supervise interns through a university partnership.</div></div></div>
+    <div class="t-item fade-in"><button class="t-btn" type="button"><span><strong>ICT Intern (AI Automation &amp; Cyber Risk)</strong> · iBuild</span><span class="when">Jan – Mar 2026</span></button>
+      <div class="t-body"><div>Delivered a full AI automation system in 21 days, cutting over 2 hours of daily admin to under 5 minutes. Designed the original duplicate-detection logic, then moved into the full-time role.</div></div></div>
+    <div class="t-item fade-in"><button class="t-btn" type="button"><span><strong>Security Analyst Intern</strong> · Logic Weave</span><span class="when">Jul – Nov 2025</span></button>
+      <div class="t-body"><div>Deployed a multi-tenant Wazuh SIEM on AWS ingesting 50,000+ log events a day and cut false positives by 30%.</div></div></div>
+    <div class="t-item fade-in"><button class="t-btn" type="button"><span><strong>Master of Cyber Security</strong> · RMIT University</span><span class="when">2025</span></button>
+      <div class="t-body"><div>Security architecture, risk management and cloud security, alongside the WiCyS mentorship program and the Grad Girls program.</div></div></div>
+    <div class="t-item fade-in"><button class="t-btn" type="button"><span><strong>Procurement &amp; Operations Specialist</strong> · Engineering, electronics and trading companies</span><span class="when">2013 – 2020</span></button>
+      <div class="t-body"><div>Reconciled high-volume warehouse and transaction data in SAP/ERP, built recurring reports for leadership, and managed procurement, supply chain and supplier negotiations.</div></div></div>
   </div>
 </section>
 
@@ -583,47 +573,224 @@
   <div class="section-title">Credentials</div>
   <div class="section-heading">Certifications</div>
   <div class="cert-list">
-    <div class="cert">
-      <div>
-        <div class="cert-name">Oracle Cloud Infrastructure 2025 Multicloud Architect Professional</div>
-        <div class="cert-code">1Z0-1151-25</div>
-      </div>
-      <div class="cert-date">21 Jul 2025</div>
-    </div>
-    <div class="cert">
-      <div>
-        <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
-        <div class="cert-code">SAA-C03</div>
-      </div>
-      <div class="cert-date">June 2026</div>
-    </div>
-    <div class="cert">
-      <div>
-        <div class="cert-name">AWS Certified Cloud Practitioner</div>
-        <div class="cert-code">CLF-C02</div>
-      </div>
-      <div class="cert-date">April 2026</div>
-    </div>
+    <div class="cert fade-in"><div class="cert-name">AWS Certified Solutions Architect – Associate</div><div class="cert-meta"><span class="cert-code">SAA-C03</span><span class="cert-date">June 2026</span></div></div>
+    <div class="cert fade-in"><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-meta"><span class="cert-code">CLF-C02</span><span class="cert-date">April 2026</span></div></div>
+    <div class="cert fade-in"><div class="cert-name">Oracle Cloud Infrastructure 2025 Multicloud Architect Professional</div><div class="cert-meta"><span class="cert-code">1Z0-1151-25</span><span class="cert-date">21 Jul 2025</span></div></div>
+    <div class="cert studying fade-in"><div class="cert-name">AWS Certified Solutions Architect – Professional</div><div class="cert-meta"><span class="cert-code">SAP-C02</span><span class="cert-date">Currently studying</span></div></div>
+    <div class="cert studying fade-in"><div class="cert-name">CompTIA Security+</div><div class="cert-meta"><span class="cert-code">SY0-701</span><span class="cert-date">Currently studying</span></div></div>
   </div>
 </section>
 
 <footer id="contact">
+  <h2>Let's build something useful</h2>
+  <p>Open to AI automation, integration and cloud engineering roles in Melbourne.</p>
   <div class="contact-row">
-    <a href="mailto:hayathi06@gmail.com">✉ hayathi06@gmail.com</a>
-    <a href="https://linkedin.com/in/noor-hayathi-jamal-mohammed-b71269252" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/hayathi20?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+    <a class="primary" href="mailto:hayathi06@gmail.com">✉ hayathi06@gmail.com</a>
+    <a href="https://www.linkedin.com/in/noor-hayathi-jamal-mohammed-b71269252/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/hayathi06" target="_blank" rel="noopener">GitHub</a>
   </div>
   <p>Melbourne, Australia · Noor Hayathi Jamal Mohammed</p>
 </footer>
 
-<script>
-  const observer = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  },{threshold:0.1});
-  document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
-</script>
+<button id="top" type="button" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
 
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+
+  /* toast */
+  const toast = $('#toast'); let tt;
+  function say(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('show'),1800); }
+
+  /* copy email */
+  $('#copyEmail').addEventListener('click',()=>{
+    const e='hayathi06@gmail.com';
+    (navigator.clipboard ? navigator.clipboard.writeText(e) : Promise.reject()).then(()=>say('Email copied: '+e)).catch(()=>say(e));
+  });
+
+  /* typed roles */
+  const roles=['LLM & AI agent integrations','API and MCP integration','CRM & workflow automation','Cloud, servers & deployment','Security built in from day one'];
+  const tEl=$('#typed');
+  if(reduce){ tEl.textContent=roles.join(' · '); }
+  else{
+    let r=0,i=0,del=false;
+    (function tick(){
+      const w=roles[r];
+      tEl.textContent=w.slice(0,i);
+      if(!del && i<w.length){ i++; setTimeout(tick,55); }
+      else if(!del){ del=true; setTimeout(tick,1600); }
+      else if(i>0){ i--; setTimeout(tick,25); }
+      else { del=false; r=(r+1)%roles.length; setTimeout(tick,300); }
+    })();
+  }
+
+  /* count-up stats */
+  function countUp(el){
+    const to=+el.dataset.to; if(reduce){ el.textContent=to; return; }
+    const d=1200, s=performance.now();
+    (function f(n){ const p=Math.min(1,(n-s)/d); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); })(s);
+  }
+  const statObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ $$('.count',e.target).forEach(countUp); statObs.unobserve(e.target);} }),{threshold:.4});
+  statObs.observe($('.stats-row'));
+
+  /* fade-in */
+  const fo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); fo.unobserve(e.target);} }),{threshold:.08});
+  $$('.fade-in').forEach(el=>fo.observe(el));
+
+  /* progress bar, back to top, active nav */
+  const prog=$('#progress'), top=$('#top');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.width=(p*100)+'%'; top.classList.toggle('show',h.scrollTop>600);
+  },{passive:true});
+  top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  const links=$$('nav ul a');
+  const secObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+  ['about','how','projects','skills','terminal','journey','certifications','contact'].forEach(id=>secObs.observe(document.getElementById(id)));
+
+  /* pipeline explorer */
+  const steps=[
+    {t:'1. Capture', p:'Enquiries arrive from web forms, email, event registrations and phone. Every channel feeds the same pipeline, so nothing is missed or keyed in twice.', tags:['Web forms','Email','Event sync','Webhooks']},
+    {t:'2. Screen', p:'Web enquiries are checked for spam by an AI model plus a hidden honeypot field before they ever create a CRM record, keeping the database clean.', tags:['LLM spam check','Honeypot','PHP']},
+    {t:'3. Classify', p:'An LLM reads each inbound email, works out whether it is a genuine lead, extracts the name and enquiry type, and passes structured data on.', tags:['Gemini','Prompt design','Google Sheets','Make.com']},
+    {t:'4. De-duplicate', p:'A 9-criteria engine compares the new lead with existing and historical records and explains any match, which cut duplicate leads by 35%.', tags:['Vtiger CRM','MySQL','PHP']},
+    {t:'5. Allocate', p:'A location-aware engine recommends the best salesperson using territory density, proximity and current workload, replacing manual allocation.', tags:['Geolocation','Postcode territories','CRM workflows']},
+    {t:'6. Act', p:'On a signed contract, project boards and cards are created automatically with AI summaries, marketing follow-ups start, and the live sales dashboard updates.', tags:['Basecamp API','Trello API','Email automation','Dashboards']}
+  ];
+  const sBtns=$$('.step'); let cur=0, timer=null;
+  function show(i){
+    cur=i; const s=steps[i];
+    $('#stepTitle').textContent=s.t; $('#stepText').textContent=s.p;
+    $('#stepTags').innerHTML=s.tags.map(x=>'<span>'+x+'</span>').join('');
+    sBtns.forEach((b,j)=>{ b.classList.toggle('active',j===i); b.classList.toggle('done',j<i); b.setAttribute('aria-selected',j===i); });
+  }
+  function stop(){ clearInterval(timer); timer=null; $('#playBtn').textContent='▶ Play'; }
+  sBtns.forEach(b=>b.addEventListener('click',()=>{ stop(); show(+b.dataset.i); }));
+  $('#playBtn').addEventListener('click',()=>{
+    if(timer){ stop(); return; }
+    $('#playBtn').textContent='❚❚ Pause'; show(0);
+    timer=setInterval(()=>{ if(cur>=steps.length-1){ stop(); return; } show(cur+1); },2200);
+  });
+  show(0);
+
+  /* project expand */
+  $$('.project .toggle').forEach(b=>b.addEventListener('click',()=>{
+    const card=b.closest('.project'); const open=card.classList.toggle('open');
+    $('.lbl',b).textContent=open?'Hide build details':'Show build details';
+  }));
+
+  /* filters + skill highlight */
+  const cards=$$('.project'); const fBtns=$$('#filters button'); const note=$('#filterNote');
+  let cat='all', skill=null;
+  fBtns.forEach(b=>{ const n=b.dataset.cat==='all'?cards.length:cards.filter(c=>c.dataset.cat.split(' ').includes(b.dataset.cat)).length; b.insertAdjacentHTML('beforeend','<span class="count">'+n+'</span>'); });
+  function apply(){
+    let shown=0;
+    cards.forEach(c=>{
+      const okCat = cat==='all' || c.dataset.cat.split(' ').includes(cat);
+      const okSkill = !skill || c.dataset.skills.split(' ').includes(skill.key);
+      const vis = okCat && okSkill;
+      c.classList.toggle('hidden',!vis); c.classList.toggle('match',!!skill && vis);
+      if(vis){ shown++; c.classList.add('visible'); }
+    });
+    fBtns.forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
+    $$('.chip[data-skill]').forEach(ch=>ch.classList.toggle('on',!!skill && ch.dataset.skill===skill.key));
+    note.innerHTML = skill ? 'Showing '+shown+' project'+(shown===1?'':'s')+' using <strong>'+skill.label+'</strong>. <button type="button" id="clearSkill">Clear</button>' : '';
+    const c=$('#clearSkill'); if(c) c.addEventListener('click',()=>{ skill=null; apply(); });
+  }
+  fBtns.forEach(b=>b.addEventListener('click',()=>{ cat=b.dataset.cat; apply(); }));
+  $$('.chip[data-skill]').forEach(ch=>{ if(!ch.dataset.skill) return;
+    ch.addEventListener('click',()=>{
+      skill = (skill && skill.key===ch.dataset.skill) ? null : {key:ch.dataset.skill,label:ch.textContent};
+      cat='all'; apply();
+      if(skill) document.getElementById('projects').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    });
+  });
+
+  /* terminal */
+  const tOut=$('#termOut'), tIn=$('#termIn'); const hist=[]; let hIdx=0;
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  cards.forEach((c,i)=>c.id='p'+(i+1));
+  const projList=()=>cards.map((c,i)=>'<span class="hl">'+String(i+1).padStart(2,'0')+'</span>  '+esc($('h3',c).textContent)+'  <span class="k">['+esc($('.impact-badge',c).textContent)+']</span>').join('<br>');
+  const stacks={
+    ai:'LLMs (Claude, Gemini) · MCP · AI agents · prompt engineering · workflow automation (n8n, Make.com, Apps Script)',
+    integration:'REST APIs · webhooks · PHP · Python · JavaScript · MySQL / SQL · Vtiger CRM · Git / GitHub deployment',
+    cloud:'AWS (EC2, S3, RDS, VPC, IAM, CloudWatch, Route 53) · GCP · Microsoft 365 · Docker · Linux · cloud migration',
+    security:'SIEM (Wazuh, OpenSearch) · IAM & least privilege · RBAC · ISO 27001 / NIST risk & BCP'
+  };
+  const C={
+    help:()=>'Commands:<br>'+[
+      ['whoami','who I am, in one line'],['about','short summary'],['projects','list all projects'],['open &lt;n&gt;','jump to a project and open it'],
+      ['skills','skill areas'],['stack &lt;area&gt;','ai · integration · cloud · security'],['experience','career timeline'],
+      ['certs','certifications'],['contact','how to reach me'],['github','open my GitHub'],['email','write me an email'],['clear','clear the screen']
+    ].map(([a,b])=>'  <span class="hl">'+a.padEnd(14,' ').replace(/ /g,'&nbsp;')+'</span>'+b).join('<br>'),
+    whoami:()=>'Noor Hayathi Jamal Mohammed · <span class="hl">AI Automation Engineer</span> · Melbourne, Australia',
+    about:()=>'Sole IT engineer at iBuild Building Solutions. I connect AI models to CRM, email and marketing systems through API and MCP integrations,<br>and own servers, GitHub deployment, Microsoft 365, security and cloud migration.<br>Results: <span class="hl">2h → 5m</span> daily admin · <span class="hl">−35%</span> duplicate leads · <span class="hl">500+</span> projects tracked live.',
+    projects:()=>projList()+'<br><span class="k">Tip:</span> type <span class="hl">open 1</span> to view a project.',
+    skills:()=>'Areas: <span class="hl">ai</span> · <span class="hl">integration</span> · <span class="hl">cloud</span> · <span class="hl">security</span><br>Type <span class="hl">stack ai</span> (or any area) for details.',
+    experience:()=>[
+      ['Apr 2026 – now ','AI Automation Engineer · iBuild Building Solutions'],['Jan – Mar 2026 ','ICT Intern (AI Automation & Cyber Risk) · iBuild'],
+      ['Jul – Nov 2025 ','Security Analyst Intern · Logic Weave'],['2025           ','Master of Cyber Security · RMIT University'],
+      ['2013 – 2020    ','Procurement & Operations Specialist · SAP/ERP']
+    ].map(([a,b])=>'<span class="k">'+a.replace(/ /g,'&nbsp;')+'</span> '+esc(b)).join('<br>'),
+    certs:()=>$$('.cert').map(c=>'<span class="hl">✓</span> '+esc($('.cert-name',c).textContent)+' <span class="k">('+esc($('.cert-date',c).textContent)+')</span>').join('<br>'),
+    contact:()=>'Email    <a href="mailto:hayathi06@gmail.com">hayathi06@gmail.com</a><br>LinkedIn <a href="https://www.linkedin.com/in/noor-hayathi-jamal-mohammed-b71269252/" target="_blank" rel="noopener">noor-hayathi-jamal-mohammed</a><br>GitHub   <a href="https://github.com/hayathi06" target="_blank" rel="noopener">github.com/hayathi06</a>',
+    github:()=>{ open('https://github.com/hayathi06','_blank','noopener'); return 'Opening github.com/hayathi06 …'; },
+    email:()=>{ location.href='mailto:hayathi06@gmail.com'; return 'Opening your email app …'; },
+    sudo:()=>'<span class="err">Nice try.</span> Permission is granted by hiring me. Type <span class="hl">contact</span>.',
+    ls:()=>'about.txt  projects/  skills/  experience.log  certs/  contact.txt'
+  };
+  const names=[...Object.keys(C),'open','stack'];
+  function print(html){ tOut.insertAdjacentHTML('beforeend','<div>'+html+'</div>'); tOut.scrollTop=tOut.scrollHeight; }
+  function run(raw){
+    const line=raw.trim(); if(!line) return;
+    hist.push(line); hIdx=hist.length;
+    print('<div class="cmd"><b>noor@portfolio:~$</b> '+esc(line)+'</div>');
+    const [cmd,...args]=line.toLowerCase().split(/\s+/);
+    if(cmd==='clear'){ tOut.innerHTML=''; return; }
+    if(cmd==='open'){
+      const n=parseInt(args[0],10);
+      if(!n||n<1||n>cards.length){ print('<span class="err">Usage: open &lt;1-'+cards.length+'&gt;</span>'); return; }
+      const c=cards[n-1]; cat='all'; skill=null; apply();
+      if(!c.classList.contains('open')) $('.toggle',c).click();
+      print('Opening project '+String(n).padStart(2,'0')+': <span class="hl">'+esc($('h3',c).textContent)+'</span> …');
+      setTimeout(()=>c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),250); return;
+    }
+    if(cmd==='stack'){
+      const a=args[0]; print(stacks[a] ? '<span class="hl">'+a+'</span>: '+esc(stacks[a]) : '<span class="err">Usage: stack ai | integration | cloud | security</span>'); return;
+    }
+    print(C[cmd] ? C[cmd]() : '<span class="err">Command not found: '+esc(cmd)+'</span>. Type <span class="hl">help</span>.');
+  }
+  tIn.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ run(tIn.value); tIn.value=''; }
+    else if(e.key==='ArrowUp'){ if(hIdx>0){ hIdx--; tIn.value=hist[hIdx]; } e.preventDefault(); }
+    else if(e.key==='ArrowDown'){ if(hIdx<hist.length-1){ hIdx++; tIn.value=hist[hIdx]; } else { hIdx=hist.length; tIn.value=''; } e.preventDefault(); }
+    else if(e.key==='Tab'){ const v=tIn.value.toLowerCase(); if(v){ const m=names.filter(n=>n.startsWith(v)); if(m.length===1){ tIn.value=m[0]+(m[0]==='open'||m[0]==='stack'?' ':''); } else if(m.length>1){ print('<span class="k">'+m.join('  ')+'</span>'); } e.preventDefault(); } }
+  });
+  $$('#termChips button').forEach(b=>b.addEventListener('click',()=>{ run(b.textContent); tIn.focus({preventScroll:true}); }));
+  $('.terminal').addEventListener('click',e=>{ if(e.target.tagName!=='A') tIn.focus({preventScroll:true}); });
+  print('Welcome to <span class="hl">noor@portfolio</span>. Type <span class="hl">help</span> to see what you can explore.');
+
+  /* timeline */
+  $$('.t-btn').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+  /* hero network background */
+  const cv=$('#net'), ctx=cv.getContext('2d'); let W,H,pts=[];
+  function size(){ const r=cv.getBoundingClientRect(); W=cv.width=r.width*devicePixelRatio; H=cv.height=r.height*devicePixelRatio;
+    pts=Array.from({length:Math.min(60,Math.round(r.width/18))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio})); }
+  function draw(){
+    ctx.clearRect(0,0,W,H); const L=130*devicePixelRatio;
+    for(const p of pts){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<L){ ctx.strokeStyle='rgba(94,234,212,'+(0.18*(1-d/L))+')'; ctx.lineWidth=devicePixelRatio; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    }
+    ctx.fillStyle='rgba(96,165,250,.6)'; for(const p of pts){ ctx.beginPath(); ctx.arc(p.x,p.y,1.6*devicePixelRatio,0,7); ctx.fill(); }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  size(); draw(); addEventListener('resize',size);
+})();
+</script>
 </body>
 </html>
